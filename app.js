@@ -516,19 +516,41 @@ $("postponeForm").onsubmit = event => {
           if (original) original.dueDate = addDays(today(), 1);
         }
       }
+
+  // CHANGE 3: Track three postponements across different days.
+let reassessCount = nextCount;
+
+if (task.type === "daily" && task.templateId) {
+  const template = db.templates.find(
+    item => item.id === task.templateId
+  );
+
+  if (template) {
+    reassessCount = Number(template.postponements || 0);
+
+    if (reassessCount >= 3) {
+      template.needsReassessment = true;
     }
   }
+}
 
-  if (nextCount >= 3 && !action.startsWith("Remove")) {
-    task.needsReassessment = true;
+if (task.oneOffId) {
+  const oneOff = db.oneOffs.find(
+    item => item.id === task.oneOffId
+  );
 
-    if (task.oneOffId) {
-      const oneOff = db.oneOffs.find(
-        item => item.id === task.oneOffId
-      );
-      if (oneOff) oneOff.needsReassessment = true;
+  if (oneOff) {
+    reassessCount = Number(oneOff.postponements || 0);
+
+    if (reassessCount >= 3) {
+      oneOff.needsReassessment = true;
     }
   }
+}
+
+if (reassessCount >= 3 && !action.startsWith("Remove")) {
+  task.needsReassessment = true;
+}
 
   recordEvent(task, reason, explanation, action);
 
