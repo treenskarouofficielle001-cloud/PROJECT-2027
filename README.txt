@@ -1,26 +1,16 @@
-PROJECT 2027 — starter PWA
+PROJECT 2027 — PWA installability update
 
-WHAT THIS VERSION DOES
-- Daily task checklist and completion percentage.
-- Saves data in this browser using localStorage.
-- Midnight date-based daily records; previous dates remain in history.
-- Strict postponement form: reason, explanation, and next action.
-- End-of-day review, goals overview, JSON export/import.
-- Basic offline caching after the first successful load.
+This update adds valid 192x192 and 512x512 PNG icons and a complete web app manifest. It is intended to make the site eligible for Chrome's PWA installation prompt, provided all files are uploaded to the repository root and GitHub Pages serves them successfully over HTTPS.
 
-IMPORTANT LIMITATIONS
-- This starter version does not yet send six scheduled push notifications.
-- Data is stored only in this browser/device. Export backups regularly.
-- The daily recurring task template and full goal-progress metrics need further configuration.
+UPDATE EXISTING GITHUB REPOSITORY
+1. Open the PROJECT-2027 repository on GitHub.
+2. Choose Add file > Upload files.
+3. Upload/replace index.html and manifest.webmanifest.
+4. Upload the entire icons folder, containing icon-192.png and icon-512.png.
+5. Commit the changes to main.
+6. Wait for GitHub Pages deployment to finish.
+7. In Chrome, open the site, reload it, and try Install app again. If the old installability result is cached, close the tab, reopen the site, and reload.
 
-DEPLOYMENT
-1. Extract this ZIP.
-2. Create a GitHub account and a new public repository named project-2027.
-3. Upload the contents of this folder (index.html, app.js, style.css, manifest.webmanifest, sw.js, README.txt) to the repository root.
-4. In the repository, open Settings > Pages.
-5. Under Build and deployment, choose Deploy from a branch, select main and /(root), then Save.
-6. Wait for GitHub Pages to publish. Open the HTTPS URL shown there on your Android phone in Chrome.
-7. In Chrome, tap the three-dot menu > Add to Home screen (or Install app if shown).
-8. Open the installed app. Use Export backup periodically; importing a backup restores it.
+Keep existing app.js, style.css and sw.js. This update does not require deleting browser data or the existing home-screen shortcut.
 
-For reliable notifications while the app is closed, the next development stage must add a push service, server-side scheduler, and notification permission flow. Do not assume browser reminders are active in this starter build.
+The app's records remain stored locally in the browser. This update does not add cloud sync or scheduled push notifications.
