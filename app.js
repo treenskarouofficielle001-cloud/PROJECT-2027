@@ -178,7 +178,8 @@ function getDay(date = today()) {
           type: "one-off",
           status: "pending",
           done: false,
-          postponements: task.postponements || 0
+          postponements: task.postponements || 0,
+          needsReassessment: Boolean(task.needsReassessment)
         });
       }
     });
